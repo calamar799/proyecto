@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a HTML5</title>
+    <link rel="stylesheet" href="estilos.CSS">
+</head>
+<body>
+    
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    
+    <header>
+        <h1>HTML</h1>
+    </header>
+
+    <div class="contenido">
+        
+        <div class="card header-tabla">
+            <h2>¿Qué es HTML5?</h2>
+            
+            <div class="disposicion-imagen-texto">
+                <div class="texto-lado">
+                    <p>HTML (HyperText Markup Language, o Lenguaje de Marcado de Hipertexto) es la espina dorsal de la web. Su versión más moderna es **HTML5**.</p>
+                    <p>Es el lenguaje que se usa para **estructurar** páginas web, permitiendo crear títulos, párrafos, imágenes, enlaces, formularios y todas las secciones de contenido que ves en pantalla. </p>
+                    <h3>Función Principal:</h3>
+                    <ul class="ejemplo-lista">
+                        <li>Dar significado semántico a los datos (ej. indicar que algo es un `<header>` o un `<footer>`).</li>
+                        <li>Crear la estructura y el esqueleto de la página.</li>
+                        <li>Servir de contenedor para contenido multimedia y CSS/JavaScript.</li>
+                    </ul>
+                </div>
+                <img src="R.jpeg" alt="Logo de HTML5" style="width: 35%; max-width: 250px; border-radius: 8px;">
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Estructura Base de un Documento</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>Todo documento HTML5 debe comenzar con la declaración `<!DOCTYPE html>` para definir el estándar.</p>
+                    <p>El contenido se divide en dos secciones principales:</p>
+                    <ul class="ejemplo-lista">
+                        <li>**&lt;head&gt;**: Información no visible (metadatos, CSS, título de la pestaña).</li>
+                        <li>**&lt;body&gt;**: Contenido visible (texto, imágenes, enlaces).</li>
+                    </ul>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Esqueleto Básico</h3>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola Mundo&lt;/h1&gt;
+  &lt;p&gt;Esto es HTML5&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Etiquetas Semánticas de HTML5</h2>
+            <div class="disposicion-lista reverse">
+                <div class="texto-lado">
+                    <p>HTML5 introdujo etiquetas para describir mejor el propósito del contenido, lo cual es fundamental para el SEO y la accesibilidad:</p>
+                    
+                    <dl class="ejemplo-lista-dl">
+                        <dt>&lt;header&gt;</dt>
+                        <dd>Contiene contenido introductorio o enlaces de navegación.</dd>
+                        
+                        <dt>&lt;nav&gt;</dt>
+                        <dd>Contenedor de enlaces de navegación principales.</dd>
+                        
+                        <dt>&lt;main&gt;</dt>
+                        <dd>Contenido principal único de la página.</dd>
+
+                        <dt>&lt;footer&gt;</dt>
+                        <dd>Información de pie de página (derechos de autor, contactos).</dd>
+                    </dl>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Uso de Estructura</h3>
+                    <pre><code>&lt;header&gt;
+  &lt;nav&gt; ... &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt;...&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+    </div> <a href="index.html" class="enlace-footer">Principal</a>
+    
+</body>
+</html>

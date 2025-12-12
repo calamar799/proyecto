@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.CSS">
+    <title>Tipos de Listas HTML</title>
+</head>
+<body>
+    
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    <header>
+        <h1>Tipo de Listas</h1>
+    </header>
+    
+    <div class="contenido">
+        
+        <div class="card header-tabla">
+            <h2>Organizando la Información</h2>
+            <p>Las listas en HTML son esenciales para estructurar contenido de manera legible y semántica. Existen tres tipos principales:</p>
+        </div>
+        
+        <div class="card contenido-adicional">
+            <h2>1. Lista No Ordenada (Unordered List)</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>Utiliza la etiqueta **&lt;ul&gt;** para crear una lista donde el orden de los elementos no es importante.</p>
+                    <p>Cada elemento de la lista se define con la etiqueta **&lt;li&gt;** (List Item).</p>
+                    
+                    <h3>Ejemplo de &lt;ul&gt;:</h3>
+                    <ul class="ejemplo-lista">
+                        <li>Leche</li>
+                        <li>Pan</li>
+                        <li>Huevos</li>
+                    </ul>
+                </div>
+                <div class="codigo-lado">
+                    <pre><code>&lt;ul&gt;
+  &lt;li&gt;Leche&lt;/li&gt;
+  &lt;li&gt;Pan&lt;/li&gt;
+  &lt;li&gt;Huevos&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>2. Lista Ordenada (Ordered List)</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>Utiliza la etiqueta **&lt;ol&gt;** cuando el orden de los elementos es crucial (ej. instrucciones o pasos).</p>
+                    <p>Por defecto, los elementos se numeran (1, 2, 3...), pero puedes cambiar el estilo con el atributo `type` (A, a, I, i).</p>
+                    
+                    <h3>Ejemplo de &lt;ol&gt;:</h3>
+                    <ol class="ejemplo-lista">
+                        <li>Precalentar el horno</li>
+                        <li>Mezclar ingredientes secos</li>
+                        <li>Hornear por 25 minutos</li>
+                    </ol>
+                </div>
+                <div class="codigo-lado">
+                    <pre><code>&lt;ol&gt;
+  &lt;li&gt;Precalentar...&lt;/li&gt;
+  &lt;li&gt;Mezclar...&lt;/li&gt;
+  &lt;li&gt;Hornear...&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card contenido-adicional">
+            <h2>3. Lista de Descripción (Definition List)</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>Utiliza **&lt;dl&gt;** para listas de términos y sus descripciones, como un glosario o preguntas y respuestas.</p>
+                    <p>Contiene pares de: **&lt;dt&gt;** (Termino de Definición) y **&lt;dd&gt;** (Descripción de Definición).</p>
+                    
+                    <h3>Ejemplo de &lt;dl&gt;:</h3>
+                    <dl class="ejemplo-lista-dl">
+                        <dt>HTML</dt>
+                        <dd>Lenguaje de Marcado de Hipertexto.</dd>
+                        <dt>CSS</dt>
+                        <dd>Hojas de Estilo en Cascada.</dd>
+                    </dl>
+                </div>
+                <div class="codigo-lado">
+                    <pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Lenguaje de Marcado...&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Hojas de Estilo...&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+</body>
+</html>

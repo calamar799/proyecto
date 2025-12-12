@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="estrella.png" type="image/x-icon">
+<link rel="stylesheet" href="estilos.CSS">
+<title>Formulario</title>
+</head>
+<body>
+    <nav class="menu-superior">
+    <a href="index.html">Inicio</a>
+    <a href="carta.html">Carta</a>
+    <a href="php.html">PHP</a>
+    <a href="css.html">CSS</a>
+    <a href="html5.html">HTML5</a>
+    <a href="javascript.html">JavaScript</a>
+    <a href="formulario.html">Formulario</a>
+    <a href="periodica.html">Periódica</a>
+    <a href="horariossbetito.html">Horarios</a>
+    <a href="Tablabetito.html">Tablas</a>
+    <a href="evaluacion.html">Evaluacion</a>
+    <a href="examen.html">Examen</a>
+    <a href="adicciones.html">Adicciones</a>
+    <a href="tipoLis.html">Listas</a>
+</nav>
+
+    <header>
+        <h1>Formulario</h1>
+    </header>
+
+    <section class="contenido">
+        <div class="card">
+            
+<form action="" name="formulario" method="post" onsubmit="return mostrarDatos()">
+    
+        <legend>Datos personales</legend>
+
+        <label>Nombre</label>
+        <input type="text" name="Nombre" id="nombre">
+
+        <label>Apellido Paterno</label>
+        <input type="text" name="ApellidoP" id="apellidop">
+
+        <label>Apellido Materno</label>
+        <input type="text" name="ApellidoM" id="apellidom">
+
+        <label>Edad</label>
+        <input type="number" name="Edad" id="edad" min="0">
+
+        <label>Teléfono</label>
+        <input type="number" name="Telefono" id="telefono" min="0">
+
+        <input type="submit" value="Enviar" class="btn btn-primary">
+        <p><a href="index.html" class="enlace-secundario">Volver al Inicio</a></p>
+    
+</form>
+
+<script>
+function soloLetras(texto){
+    return /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/.test(texto);
+}
+
+function mostrarDatos() {
+    let nombre     = document.getElementById("nombre").value.trim();
+    let apellidop  = document.getElementById("apellidop").value.trim();
+    let apellidom  = document.getElementById("apellidom").value.trim();
+    let edad       = document.getElementById("edad").value;
+    let telefono   = document.getElementById("telefono").value;
+
+    if(nombre === "" || !soloLetras(nombre)){
+        alert("El nombre solo debe contener letras.");
+        return false;
+    }
+    if(apellidop === "" || !soloLetras(apellidop)){
+        alert("El apellido paterno solo debe contener letras.");
+        return false;
+    }
+    if(apellidom === "" || !soloLetras(apellidom)){
+        alert("El apellido materno solo debe contener letras.");
+        return false;
+    }
+    if(edad === "" || edad < 0){
+        alert("La edad no puede ser negativa.");
+        return false;
+    }
+    if(telefono === "" || telefono < 0){
+        alert("El teléfono no puede ser negativo.");
+        return false;
+    }
+
+    alert("¡Ay, hola!\n" +
+        "Nombre: " + nombre + "\n" +
+        "Apellido P: " + apellidop + "\n" +
+        "Apellido M: " + apellidom + "\n" +
+        "Edad: " + edad + "\n" +
+        "Teléfono: " + telefono);
+
+    return false;
+}
+</script>
+        </div>
+    </section>
+
+
+
+</body>
+</html>

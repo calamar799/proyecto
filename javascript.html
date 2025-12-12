@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a JavaScript</title>
+    <link rel="stylesheet" href="estilos.CSS">
+</head>
+<body>
+    
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    
+    <header>
+        <h1>JavaScript</h1>
+    </header>
+
+    <div class="contenido">
+        
+        <div class="card header-tabla">
+            <h2>¿Qué es JavaScript?</h2>
+            
+            <div class="disposicion-imagen-texto">
+                <div class="texto-lado">
+                    <p>JavaScript (JS) es un lenguaje de programación de alto nivel que se utiliza principalmente para crear contenido **interactivo** y dinámico en páginas web.</p>
+                    <p>Es un lenguaje del **lado del cliente**, lo que significa que el código se ejecuta directamente en el navegador web del usuario, sin necesidad de interactuar con el servidor para tareas simples. </p>
+                    <h3>Funcionalidades Clave:</h3>
+                    <ul class="ejemplo-lista">
+                        <li>Responder a eventos del usuario (clics, movimientos del ratón, pulsaciones de teclas).</li>
+                        <li>Manipular el DOM (Document Object Model) para cambiar contenido, estilos y estructura.</li>
+                        <li>Validar formularios antes de enviarlos al servidor.</li>
+                        <li>Realizar peticiones asíncronas (AJAX) para actualizar contenido sin recargar la página.</li>
+                    </ul>
+                </div>
+                <img src="js.png" alt="Logo de JavaScript" style="width: 35%; max-width: 250px; border-radius: 8px;">
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Sintaxis Básica</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>El código JavaScript se inserta en el HTML usando la etiqueta **&lt;script&gt;**, preferiblemente antes del cierre del `&lt;/body&gt;`.</p>
+                    <p>Como en PHP, la mayoría de las sentencias deben terminar con un punto y coma (`;`).</p>
+                    <p>La función `alert()` es una forma sencilla de mostrar mensajes al usuario.</p>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Ejemplo de Alerta</h3>
+                    <pre><code>&lt;script&gt;
+  // Se define una variable
+  let mensaje = "Hola desde JavaScript";
+  
+  // Muestra un cuadro de alerta
+  alert(mensaje); 
+&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Declaración de Variables</h2>
+            <div class="disposicion-lista reverse">
+                <div class="texto-lado">
+                    <p>Actualmente, las variables se declaran utilizando las palabras clave `var`, `let` o `const`:</p>
+                    
+                    <dl class="ejemplo-lista-dl">
+                        <dt>var</dt>
+                        <dd>Declaración antigua (evitar usar).</dd>
+                        
+                        <dt>let</dt>
+                        <dd>Variable con alcance de bloque, su valor puede cambiar.</dd>
+                        
+                        <dt>const</dt>
+                        <dd>Variable con alcance de bloque, su valor **NO** puede cambiar (constante).</dd>
+                    </dl>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Ejemplo de Variables</h3>
+                    <pre><code>&lt;script&gt;
+  let edad = 17;
+  const PI = 3.14159;
+  
+  // Esto es válido:
+  edad = 18; 
+  
+  // Esto causaría un error:
+  // PI = 3.0;
+&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+    </div> </body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.CSS">
+    <title>Perfil Personal</title>
+</head>
+<body>
+    
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    <header>
+        <h1>Examen</h1>
+    </header>
+    <div class="contenido">
+        <div class="card">
+            <div class="perfil-info">
+                
+                <div class="perfil-foto">
+                    <img src="exx.jpg" alt="Foto de Perfil">
+                    <h2>Información Personal</h2>
+                </div>
+                
+                <div class="perfil-detalles">
+                    <ul>
+                        <li>Nombre Completo: Orteg Alvarado Alberto</li>
+                        <li>Carrera: Ing. Sistemas</li>
+                        <li>Especialidad: Programación</li>
+                        <li>Edad: 17 años</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Formación Académica</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th>Institución</th>
+                        <th>Título</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2026</td>
+                        <td>Cbtis No. 83</td>
+                        <td>Técnico en Programación</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card formulario-perfil">
+            <h3>Enviar un Mensaje</h3>
+            <form action="ver.php" name="formulario" method="GET">
+                <fieldset>
+                    <legend>Contacto</legend>
+                    
+                    <label for="nombre">Nombre</label>
+                    <input type="text" name="nombre" id="nombre" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" required>
+
+                    <label for="mensaje">Mensaje</label>
+                    <textarea name="mensaje" id="mensaje" rows="4" required></textarea>
+
+                    <button type="submit">Enviar Mensaje</button>
+                </fieldset>
+            </form>
+</body>
+</html>

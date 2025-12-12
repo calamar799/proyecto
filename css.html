@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a CSS</title>
+    <link rel="stylesheet" href="estilos.CSS">
+</head>
+<body>
+    
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    
+    <header>
+        <h1>CSS</h1>
+    </header>
+
+    <div class="contenido">
+        
+        <div class="card header-tabla">
+            <h2>¿Qué es CSS?</h2>
+            
+            <div class="disposicion-imagen-texto">
+                <div class="texto-lado">
+                    <p>CSS (Cascading Style Sheets, u Hojas de Estilo en Cascada) es el lenguaje utilizado para describir la **presentación** de un documento escrito en HTML. </p>
+                    <p>Permite controlar colores, fuentes, márgenes, líneas, alturas, anchos, imágenes de fondo y la disposición de los elementos. En esencia, **CSS hace que HTML se vea bien**.</p>
+                    <h3>Funciones Clave:</h3>
+                    <ul class="ejemplo-lista">
+                        <li>Separar el contenido (HTML) de la presentación (CSS).</li>
+                        <li>Mejorar la accesibilidad y la semántica.</li>
+                        <li>Permitir el diseño responsivo (adaptación a diferentes pantallas).</li>
+                    </ul>
+                </div>
+                <img src="css.png" alt="Logo de CSS" style="width: 35%; max-width: 250px; border-radius: 8px;">
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Sintaxis Fundamental</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>Una regla CSS consta de un **selector** y un bloque de **declaración**.</p>
+                    <p>El bloque de declaración contiene una o más declaraciones separadas por punto y coma (`;`), donde cada declaración incluye un nombre de **propiedad** y un **valor** separado por dos puntos (`:`).</p>
+                    
+                    <p style="font-style: italic;">Sintaxis: `selector { propiedad: valor; }`</p>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Ejemplo de Regla CSS</h3>
+                    <pre><code>body {
+  /* Propiedad: background-color | Valor: #f0e6d2 */
+  background-color: #f0e6d2; 
+  color: var(--color-text-main);
+  font-family: Arial, sans-serif;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Tipos de Selectores</h2>
+            <div class="disposicion-lista reverse">
+                <div class="texto-lado">
+                    <p>Los selectores definen a qué elementos HTML se aplica el estilo. Los más comunes son:</p>
+                    
+                    <dl class="ejemplo-lista-dl">
+                        <dt>Selector de Etiqueta</dt>
+                        <dd>Selecciona todos los elementos de un tipo específico (ej. `p`, `h1`).</dd>
+                        
+                        <dt>Selector de Clase (`.nombre`) </dt>
+                        <dd>Selecciona elementos con un atributo `class` específico (ej. `.card`). Es el más usado.</dd>
+                        
+                        <dt>Selector de ID (`#nombre`)</dt>
+                        <dd>Selecciona el elemento con un atributo `id` único (ej. `#resultadoFinal`).</dd>
+                    </dl>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Ejemplo de Selectores</h3>
+                    <pre><code>/* Selector de Etiqueta */
+p { font-size: 16px; }
+
+/* Selector de Clase */
+.boton-primario { 
+  background: blue; 
+}
+
+/* Selector de ID */
+#logo-principal { 
+  border: none; 
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+    </div> </body>
+</html>

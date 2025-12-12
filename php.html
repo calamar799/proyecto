@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a PHP</title>
+    <link rel="stylesheet" href="estilos.CSS">
+</head>
+<body>
+    
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    
+    <header>
+        <h1>PHP</h1>
+    </header>
+
+    <div class="contenido">
+        
+        <div class="card header-tabla">
+            <h2>¿Qué es PHP?</h2>
+            
+            <div class="disposicion-imagen-texto">
+                <div class="texto-lado">
+                    <p>PHP (Hypertext Preprocessor) es un popular lenguaje de scripting de código abierto de propósito general que es especialmente adecuado para el desarrollo web y puede incrustarse en HTML.</p>
+                    <p>Es un lenguaje del **lado del servidor** , lo que significa que el código se ejecuta en el servidor web antes de que el resultado (generalmente HTML puro) sea enviado al navegador del usuario.</p>
+                    <h3>¿Para qué sirve?</h3>
+                    <ul class="ejemplo-lista">
+                        <li>Generar contenido de página dinámico.</li>
+                        <li>Procesar datos de formularios.</li>
+                        <li>Manejar cookies y sesiones de usuario.</li>
+                        <li>Conectarse a bases de datos (MySQL, PostgreSQL, etc.).</li>
+                    </ul>
+                </div>
+                <img src="pp.png" alt="Logo de PHP" style="width: 35%; max-width: 250px; border-radius: 8px;">
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Sintaxis Fundamental</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>El código PHP se ejecuta dentro de los delimitadores especiales **&lt;?php** y **?&gt;**.</p>
+                    <p>Todo el código PHP debe terminar con un punto y coma (`;`).</p>
+                    <p>La función más básica para mostrar texto en pantalla es **echo**.</p>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Ejemplo "Hola Mundo"</h3>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Mi Primera Página PHP&lt;/h1&gt;
+
+&lt;?php
+  // Esto es un comentario en PHP
+  echo "Hola, esto es PHP funcionando.";
+?&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Variables y Tipos de Datos</h2>
+            <div class="disposicion-lista reverse">
+                <div class="texto-lado">
+                    <p>Todas las variables en PHP deben comenzar con el signo de dólar (<strong>$</strong>).</p>
+                    <p>PHP es de tipado dinámico, no es necesario declarar el tipo de dato de la variable.</p>
+                    
+                    <h3>Tipos Comunes:</h3>
+                    <ul class="ejemplo-lista">
+                        <li>`$nombre = "Alberto";` (String)</li>
+                        <li>`$edad = 17;` (Integer)</li>
+                        <li>`$precio = 19.99;` (Float/Double)</li>
+                        <li>`$es_activo = true;` (Boolean)</li>
+                    </ul>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Ejemplo de Variables</h3>
+                    <pre><code>&lt;?php
+  $nombre = "Betito";
+  $mensaje = "Bienvenido, " . $nombre;
+  
+  echo $mensaje;
+  // Resultado: Bienvenido, Betito
+?&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+    </div> </body>
+</html>

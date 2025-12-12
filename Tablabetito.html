@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.CSS">
+    <title>Tablas HTML y su Estructura</title>
+</head>
+<body>
+    
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    
+    <header>
+        <h1>Tablas</h1>
+    </header>
+    
+    <div class="contenido">
+        
+        <div class="card header-tabla">
+            <h2>Construcción de Tablas en HTML</h2>
+            <p>Las tablas son utilizadas para mostrar datos tabulares (filas y columnas) de manera organizada y semántica. Su estructura se basa en contenedores principales y elementos de celda.</p>
+            <h3>Estructura Principal:</h3>
+            <ul class="ejemplo-lista">
+                <li>**&lt;table&gt;**: El contenedor principal de toda la tabla.</li>
+                <li>**&lt;thead&gt;**: Contenedor para el encabezado de la tabla (las etiquetas).</li>
+                <li>**&lt;tbody&gt;**: Contenedor para el cuerpo o los datos principales de la tabla.</li>
+                <li>**&lt;tfoot&gt;**: (Opcional) Contenedor para el pie de la tabla (ej. totales).</li>
+            </ul>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Filas y Celdas</h2>
+            <div class="disposicion-lista">
+                <div class="texto-lado">
+                    <p>Las filas y las celdas son los componentes básicos que dan forma a la tabla:</p>
+                    <dl class="ejemplo-lista-dl">
+                        <dt>&lt;tr&gt; (Table Row)</dt>
+                        <dd>Define una **fila** dentro de la tabla, ya sea en el `<thead>` o el `<tbody>`.</dd>
+                        
+                        <dt>&lt;th&gt; (Table Header)</dt>
+                        <dd>Define una **celda de encabezado**. Se usa en el `<thead>` y el texto suele estar en negrita y centrado.</dd>
+                        
+                        <dt>&lt;td&gt; (Table Data)</dt>
+                        <dd>Define una **celda de datos**. Se usa en el `<tbody>` para el contenido regular.</dd>
+                    </dl>
+                    <p style="margin-top: 15px;">**Combinación de Celdas:** Se usan los atributos `colspan` (combinar columnas) y `rowspan` (combinar filas).</p>
+                </div>
+                <div class="codigo-lado">
+                    <h3>Sintaxis Básica de una Fila</h3>
+                    <pre><code>&lt;tbody&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Dato 1&lt;/td&gt;
+    &lt;td&gt;Dato 2&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td colspan="2"&gt;Dato Combinado&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card contenido-adicional">
+            <h2>Ejemplo Práctico: Lista de Alumnos 5AMP</h2>
+            <p>A continuación, se muestra una tabla de ejemplo utilizando la estructura completa y semántica de HTML:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Número Lista</th>
+                        <th>Nombre</th>
+                        <th>Apellido Paterno</th>
+                        <th>Edad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Edgar</td>
+                        <td>Alviter</td>
+                        <td>17</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Eloy</td>
+                        <td>Angeles</td>
+                        <td>17</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Montserrat</td>
+                        <td>Arteaga</td>
+                        <td>17</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Dania</td>
+                        <td>Cerón</td>
+                        <td>17</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" style="text-align: center; font-weight: 700;">Total de Alumnos mostrados: 4</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,883 @@
+/* =========================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================= */
+:root {
+    --color-primary: #6f4e37;      /* Café Tostado */
+    --color-secondary: #8b5e3b;    /* Café Claro */
+    --color-bg-body: #e8dfd3;      /* Crema Neutro */
+    --color-bg-card: #f5f1ea;      /* Crema Café */
+    --color-text-main: #3e2a1f;    /* Café Oscuro */
+    --color-text-light: #f5f1ea;   /* Texto sobre fondos oscuros */
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --shadow-soft: 0 10px 25px rgba(0,0,0,0.1);
+    --shadow-hover: 0 5px 15px rgba(0,0,0,0.2);
+    --radius-card: 15px;
+    --radius-btn: 25px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+
+/* Normalización y caja (Box-sizing profesional) */
+* {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg-body);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    line-height: 1.6; 
+}
+
+/* =========================================
+   2. NAVEGACIÓN Y HEADER
+   ========================================= */
+.menu-superior {
+    background-color: var(--color-primary);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+    gap: 25px;
+    padding: 15px 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.menu-superior a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.menu-superior a:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+header {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--color-text-light);
+    box-shadow: var(--shadow-hover);
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* =========================================
+   3. LAYOUT Y TARJETAS
+   ========================================= */
+.contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 40px; 
+}
+
+.card {
+    background-color: var(--color-bg-card);
+    width: 100%;
+    max-width: 800px; 
+    padding: 40px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    border-left: 8px solid var(--color-secondary);
+    animation: fadeIn 0.8s ease forwards;
+    text-align: center;
+}
+
+.card h2 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(111, 78, 55, 0.2); 
+    padding-bottom: 15px;
+}
+
+.card p {
+    color: #4a3a2e;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   4. ELEMENTOS DE TEXTO E INTERACCIÓN
+   ========================================= */
+
+/* --- ENLACES ELEGANTES (en texto corrido) --- */
+p a, .card a:not(.enlace-secundario) {
+    color: var(--color-secondary); 
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+p a::after, .card a:not(.enlace-secundario)::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--color-primary); 
+    transition: width 0.3s ease;
+}
+
+p a:hover, .card a:not(.enlace-secundario):hover {
+    color: var(--color-primary);
+}
+
+p a:hover::after, .card a:not(.enlace-secundario):hover::after {
+    width: 100%; 
+}
+
+/* --- ENLACE SECUNDARIO (Volver al Inicio) --- */
+.enlace-secundario {
+    display: inline-block;
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+
+.enlace-secundario:hover {
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+    transform: translateY(-1px);
+}
+
+/* --- LISTAS ESTILIZADAS --- */
+.card ul, .card ol {
+    text-align: left;
+    margin: 20px auto;
+    padding-left: 20px;
+    max-width: 90%;
+}
+
+.card li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+}
+
+.card ul li::marker {
+    color: var(--color-secondary); 
+    font-size: 1.2em;
+}
+
+/* =========================================
+   5. SISTEMA DE BOTONES PROFESIONAL
+   ========================================= */
+
+/* Estilo Base (Compartido por todos los botones y la clase .btn, incluyendo input[type="submit"]) */
+button, .btn, input[type="submit"] {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-btn);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-body);
+    text-decoration: none; 
+    border: 2px solid transparent; 
+    margin-top: 20px;
+    gap: 10px;
+}
+
+/* --- BOTÓN PRIMARIO (Default/Principal) --- */
+.btn-primary, button:not(.btn-outline):not(.btn-disabled), input[type="submit"].btn-primary {
+    background-color: var(--color-secondary);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-primary:hover, button:not(.btn-outline):not(.btn-disabled):hover, input[type="submit"].btn-primary:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary:active, button:not(.btn-outline):not(.btn-disabled):active, input[type="submit"].btn-primary:active {
+    transform: translateY(0); 
+}
+
+/* --- BOTÓN SECUNDARIO (Outline / Bordeado) --- */
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-secondary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* --- ESTADO DESHABILITADO (Disabled) --- */
+button:disabled, .btn-disabled, input[type="submit"]:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: #ccc;
+}
+
+/* =========================================
+   6. TABLAS Y FORMULARIOS
+   ========================================= */
+
+/* --- TABLAS PROFESIONALES (Se aplica a tablas generales, no a la periódica) --- */
+table:not(.tabla-periodica) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+table:not(.tabla-periodica) thead tr {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+table:not(.tabla-periodica) th, table:not(.tabla-periodica) td {
+    padding: 12px 20px;
+}
+
+table:not(.tabla-periodica) tbody tr {
+    border-bottom: 1px solid #ddd;
+}
+
+table:not(.tabla-periodica) tbody tr:nth-of-type(even) {
+    background-color: #f9f7f4; 
+}
+
+/* --- FORMULARIOS --- */
+input[type="text"], 
+input[type="email"], 
+input[type="number"],
+textarea, 
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fffcf8;
+    font-family: var(--font-body);
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 0 5px rgba(111, 78, 55, 0.3);
+}
+
+label {
+    font-weight: 600;
+    color: var(--color-primary);
+    display: block;
+    text-align: left;
+    margin-top: 10px;
+}
+
+/* --- ESTILOS ESPECÍFICOS PARA INPUT DE NÚMERO --- */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* =========================================
+   7. RESPONSIVE Y ANIMACIONES
+   ========================================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Móvil y Tablets pequeñas */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .card {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .menu-superior {
+        gap: 10px;
+    }
+    
+    /* Nota: La tabla periódica usa min-width y overflow-x en @media (max-width: 1024px) */
+}
+
+/* =========================================
+   8. TABLA PERIÓDICA ESPECÍFICA (CORREGIDA)
+   ========================================= */
+
+/* Ajuste del Header para la Tabla Periódica */
+.header-tabla {
+    padding: 30px 20px;
+    margin-bottom: 20px;
+}
+
+/* Contenedor principal de la tabla para centrarla dentro del diseño de tarjeta */
+.tabla-periodica-contenedor {
+    max-width: 1400px; 
+    padding: 20px 0;
+    box-shadow: none; 
+    border-left: none; 
+    background-color: var(--color-bg-card); 
+}
+
+/* ELIMINACIÓN DE LA LEYENDA */
+.leyenda-colores {
+    display: none; /* Oculta completamente la leyenda */
+}
+
+.tabla-periodica {
+    width: 100%;
+    table-layout: fixed; 
+    border-collapse: separate; /* CAMBIO CLAVE 1: Usamos separate para controlar los bordes */
+    border-spacing: 0; /* Eliminamos el espaciado predeterminado de separate */
+    margin: 0 auto;
+    font-size: 0.7rem; 
+    max-width: 1200px; 
+    border: 2px solid var(--color-bg-body); /* Borde exterior principal */
+    border-radius: 5px; /* Bordes redondeados para toda la tabla */
+    overflow: hidden; /* Asegura que los bordes redondeados funcionen */
+}
+
+/* AUMENTAMOS el tamaño de la fila para dar espacio */
+.tabla-periodica tr {
+    height: 85px; 
+}
+
+/* Estilo BÁSICO de CELDAS (Elementos) */
+.tabla-periodica td {
+    border: none; /* Quitamos el borde de la celda y lo movemos al hover */
+    border-right: 2px solid var(--color-bg-body); /* Borde entre celdas verticales */
+    border-bottom: 2px solid var(--color-bg-body); /* Borde entre celdas horizontales */
+    text-align: center;
+    vertical-align: top;
+    padding: 6px 1px 2px 1px;
+    line-height: 1.1;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, outline 0.2s ease;
+    cursor: default;
+    /* Corrección de bordes en los extremos: */
+    position: relative; 
+}
+
+/* Eliminamos bordes de las celdas al final de cada fila para el borde derecho */
+.tabla-periodica tr td:last-child {
+    border-right: none;
+}
+/* Eliminamos bordes de las celdas en la última fila para el borde inferior */
+.tabla-periodica tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Corrección del Hover en la Tabla Periódica --- */
+.tabla-periodica td:not(.vacio):hover {
+    /* Reducimos la escala para evitar que se desborde del contenedor */
+    transform: scale(1.03); 
+    box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+    z-index: 10;
+    outline: 3px solid var(--color-secondary); 
+    border-color: var(--color-secondary);
+}
+
+/* --- Ajuste clave en el contenedor para asegurar centrado --- */
+.tabla-periodica-contenedor {
+    width: 100%;
+    padding: 20px 0; /* Agregamos un poco de padding vertical */
+    box-shadow: none; 
+    border-left: none; 
+    background-color: var(--color-bg-card); 
+    overflow-x: auto; /* Mantenemos el scroll horizontal para móviles */
+    max-width: 100%; 
+}
+
+/* Celdas Vacías */
+.vacio {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0;
+}
+
+/* Estilo para los Números atómicos y Símbolos */
+.tabla-periodica td:first-child { 
+    font-size: 0.8em;
+    display: block;
+    margin-bottom: -15px; 
+    text-align: left;
+    font-weight: 400;
+    padding-left: 5px;
+}
+
+.tabla-periodica td a { 
+    font-size: 1.5em;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+    text-decoration: none; 
+    color: var(--color-text-main); 
+    padding-top: 5px;
+}
+
+.tabla-periodica td a:hover {
+    color: var(--color-primary); 
+}
+
+/* Estilo para el Nombre del Elemento */
+.tabla-periodica td:last-child {
+    font-size: 0.65em;
+    display: block;
+    line-height: 1;
+    margin-top: 5px;
+    padding-bottom: 2px;
+}
+
+/* Colores de Categoría (Se mantienen los colores definidos antes) */
+.metal-alcalino { background-color: #c4a78c; color: var(--color-text-main); }
+.metal-alcalinoterreo { background-color: #d1b8a1; color: var(--color-text-main); }
+.metal-transicion { background-color: #8b5e3b; color: var(--color-text-light); }
+.metal-transicion a { color: var(--color-text-light); }
+.metal-transicion a:hover { color: var(--color-bg-card); }
+.metal-postransicion { background-color: #a37c5b; color: var(--color-text-light); }
+.metal-postransicion a { color: var(--color-text-light); }
+.metal-postransicion a:hover { color: var(--color-bg-card); }
+.metaloide { background-color: #bfa17a; color: var(--color-text-main); }
+.no-metal { background-color: #e0cca9; color: var(--color-text-main); }
+.halogeno { background-color: #f7e9d7; color: var(--color-text-main); }
+.gas-noble { background-color: #efe5d4; color: var(--color-text-main); }
+.lantact, .lantact-elemento { 
+    background-color: var(--color-primary); 
+    color: var(--color-text-light); 
+    font-size: 0.8em;
+}
+.lantact-elemento a { color: var(--color-text-light); }
+
+/* Espacio entre la tabla principal y el bloque F */
+.tabla-periodica tr.bloque-f {
+    height: 70px;
+    margin-top: 20px;
+}
+.tabla-periodica tr.bloque-f td {
+    border-radius: 5px;
+}
+
+/* RESPONSIVE: Forzamos scroll horizontal si la pantalla es muy pequeña */
+@media (max-width: 1024px) {
+    .tabla-periodica-contenedor {
+        overflow-x: auto;
+    }
+
+    .tabla-periodica {
+        min-width: 1200px; 
+    }
+}
+/* =========================================
+   9. ESTILOS ESPECÍFICOS DE HORARIOS (SOBRES)
+   ========================================= */
+
+/* Estilo para las celdas vacías o de descanso en el horario */
+.tabla-horario td:empty {
+    background-color: var(--color-bg-body); /* Crema Neutro del cuerpo */
+}
+
+/* Base: Aseguramos que todas las celdas de materia tengan un fondo ligeramente diferenciado */
+.materia-A, .materia-B, .materia-C, .materia-D, .materia-E, .materia-F, .materia-G, .materia-H {
+    font-weight: 600;
+    color: var(--color-text-main); /* Texto Café Oscuro */
+}
+
+/* Colores para las diferentes asignaturas - Paleta Sobria */
+
+/* Implementa Aplicaciones Web (Clase A) */
+.materia-A { 
+    background-color: #f0ebe4; /* Fondo más claro que el de la tarjeta */
+}
+
+/* Temas Selectos de Matemáticas II (Clase B) */
+.materia-B { 
+    background-color: #e8e0d5; /* Fondo ligeramente más oscuro que A */
+}
+
+/* Conciencia Histórica II (Clase C) */
+.materia-C { 
+    background-color: #f5f1ea; /* Fondo de la tarjeta (Crema Café) */
+}
+
+/* Recursos Socioemocionales V (Clase D) */
+.materia-D { 
+    background-color: #e2d9cd; /* Un tono más frío y neutro */
+}
+
+/* Construye Aplicaciones Web (Clase E) */
+.materia-E { 
+    background-color: #f0ebe4; /* Usa el mismo tono que A */
+}
+
+/* Inglés V (Clase F) */
+.materia-F { 
+    background-color: #e8e0d5; /* Usa el mismo tono que B */
+}
+
+/* Aplicaciones del Pensamiento Matemático (Clase G) */
+.materia-G { 
+    background-color: #e2d9cd; /* Usa el mismo tono que D */
+}
+
+/* La Energía en los Procesos de la Vida Diaria (Clase H) */
+.materia-H { 
+    background-color: #f5f1ea; /* Usa el mismo tono que C */
+}
+
+/* Estilo para las celdas de tiempo (primera columna) */
+table td:first-child:not(.materia-A, .materia-B, .materia-C, .materia-D, .materia-E, .materia-F, .materia-G, .materia-H) {
+    background-color: var(--color-bg-card); /* Fondo crema claro de la tarjeta */
+    font-weight: 700;
+    color: var(--color-primary); /* Color Primario para las horas */
+}
+/* --- Nuevo contenedor para manejar el scroll horizontal del Horario --- */
+.tabla-horario-wrapper {
+    width: 100%;
+    overflow-x: auto; /* Propiedad CLAVE para el scroll horizontal */
+    margin: 20px 0;
+    padding-bottom: 5px;
+}
+
+/* Aseguramos que la tabla dentro del wrapper tenga un ancho mínimo */
+.tabla-horario-wrapper table {
+    min-width: 700px; /* Evita que la tabla se comprima */
+    width: 100%;
+}
+/* =========================================
+   10. DISPOSICIÓN IMAGEN Y TEXTO (Contenido)
+   ========================================= */
+
+/* Contenedor Flex para la imagen y el texto en la tarjeta */
+.disposicion-imagen-texto {
+    display: flex;
+    gap: 25px; /* Espacio entre imagen y texto */
+    align-items: center;
+    text-align: left;
+}
+
+/* Revertir el orden (para el segundo bloque) */
+.disposicion-imagen-texto.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Estilo para la imagen */
+.disposicion-imagen-texto img {
+    width: 40%; /* La imagen ocupa el 40% del espacio */
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--shadow-hover);
+}
+
+/* Estilo para el texto */
+.disposicion-imagen-texto .texto-lado {
+    width: 60%; /* El texto ocupa el 60% del espacio */
+    padding: 10px;
+}
+
+.disposicion-imagen-texto h2 {
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(139, 94, 59, 0.2);
+    padding-bottom: 5px;
+}
+
+/* Responsividad: Apilar imagen y texto en pantallas pequeñas */
+@media (max-width: 768px) {
+    .disposicion-imagen-texto,
+    .disposicion-imagen-texto.reverse {
+        flex-direction: column; /* Apila uno encima del otro */
+        text-align: center;
+    }
+    
+    .disposicion-imagen-texto img,
+    .disposicion-imagen-texto .texto-lado {
+        width: 100%; /* Ocupan todo el ancho */
+    }
+}
+.logro-input {
+    width: 90%; 
+    padding: 8px 5px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--color-text-main);
+    background-color: white;
+    box-sizing: border-box;
+}
+/* ... otros estilos de tabla (Sección 6) ... */
+/* --- Estilos para la Disposición de la Lista y el Código --- */
+.disposicion-lista {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.disposicion-lista .texto-lado {
+    flex: 1; /* Ocupa el espacio restante */
+}
+
+.disposicion-lista .codigo-lado {
+    flex: 0 0 40%; /* El bloque de código ocupa el 40% del ancho */
+    background-color: #f7f3ed; /* Fondo crema claro */
+    border: 1px solid var(--color-secondary-light);
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto; /* Permite scroll horizontal si el código es largo */
+}
+
+/* Estilo para la lista de ejemplo */
+.ejemplo-lista {
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+.ejemplo-lista li {
+    margin-bottom: 5px;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* Estilos de la Lista de Definición */
+.ejemplo-lista-dl dt {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-top: 10px;
+}
+.ejemplo-lista-dl dd {
+    margin-left: 20px;
+    margin-bottom: 10px;
+    color: var(--color-text-main);
+}
+
+/* Responsividad: Apilar el código y el texto en pantallas pequeñas */
+@media (max-width: 768px) {
+    .disposicion-lista {
+        flex-direction: column; 
+    }
+    .disposicion-lista .codigo-lado {
+        flex: none;
+        width: 100%;
+        margin-top: 20px;
+    }
+}
+/* --- Estilos para la tabla de enlaces de elementos (Parte superior) --- */
+
+.tabla-enlaces {
+    /* Estilo del contenedor de la tabla de enlaces */
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+.tabla-enlaces td {
+    /* Fondo claro de la celda, anulando cualquier color de clasificación si existiera */
+    background-color: #F8F8F8 !important; /* Gris muy claro/casi blanco */
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #E0E0E0; /* Borde sutil */
+}
+
+.tabla-enlaces a.elemento-link {
+    /* Estilo del texto del enlace */
+    color: #333333 !important; /* Texto oscuro para buen contraste */
+    background: transparent !important; /* Asegura un fondo transparente */
+    display: block;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+/* Efecto al pasar el cursor */
+.tabla-enlaces a.elemento-link:hover {
+    background-color: #EEEEEE !important; /* Fondo claro al pasar el mouse */
+    color: #007bff !important; /* Color de acento para indicar clic */
+}
+/* --- Estilos Generales para la página de elemento --- */
+.header-elemento {
+    background-color: #E6F7FF; /* Fondo claro de acento */
+    color: #1A1A1A;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 5px solid #007bff; /* Color de acento */
+}
+
+.header-elemento .simbolo {
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #007bff;
+}
+
+/* El contenedor principal de la página, centrado */
+.contenido {
+    max-width: 1200px; /* Ajusta este valor al ancho de tu Tabla Periódica */
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* La tarjeta principal, consistente con el resto del sitio */
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+/* Contenedor flexible para las dos columnas */
+.datos-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Columna de Datos Clave */
+.datos-clave-columna {
+    flex: 1; /* Ocupa una parte */
+    min-width: 300px;
+}
+
+/* Columna de Descripción y Usos */
+.descripcion-columna {
+    flex: 2; /* Ocupa el doble de espacio */
+    min-width: 300px;
+}
+
+.datos-clave-columna table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.datos-clave-columna th, .datos-clave-columna td {
+    padding: 8px 0;
+    text-align: left;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+/* Imagen y separador */
+.imagen-elemento {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 20px auto 0;
+    border-radius: 6px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #E0E0E0;
+    margin: 20px 0;
+}
+/* --- Estilos de Contenedor y Tarjeta (Aseguran que el contenido tenga límites) --- */
+
+.contenido {
+    max-width: 1200px; /* Ancho máximo, ajusta si es necesario */
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    /* ... Tus estilos de sombra y color de fondo ... */
+    margin-bottom: 20px;
+}
+
+/* --- Solución de Alineación: Diseño Flexbox --- */
+
+.datos-flex-container {
+    display: flex; /* Activa el diseño flexible */
+    flex-wrap: wrap; /* Permite que las columnas se apilen en pantallas pequeñas */
+    gap: 30px; /* Espacio entre las columnas */
+    /* Asegura que las columnas se estiren para igualar la altura */
+    align-items: flex-start; /* Alinea las columnas al inicio (por si la altura no es igual) */
+}
+
+/* Regla para el 80% del tiempo: la columna de datos es más estrecha (30%) */
+.datos-clave-columna {
+    flex: 1 1 300px; /* Crece (1), Encoge (1), Base (300px) */
+    /* El valor 'min-width' de 300px evita que se comprima demasiado */
+}
+
+/* Regla para el 80% del tiempo: la columna de descripción es más ancha (70%) */
+.descripcion-columna {
+    flex: 2 1 600px; /* Crece (2 veces más rápido que la otra), Encoge (1), Base (600px) */
+    /* Esto hace que la columna de descripción tome el doble de espacio que la de datos. */
+}
+
+/* --- Media Query: Para Móviles (Solución responsive) --- */
+@media (max-width: 850px) {
+    .datos-flex-container {
+        flex-direction: column; /* Apila las columnas verticalmente */
+    }
+
+    .datos-clave-columna, .descripcion-columna {
+        flex: 1 1 100%; /* Ocupan todo el ancho disponible */
+        min-width: unset;
+    }
+}

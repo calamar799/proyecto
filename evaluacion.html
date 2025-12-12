@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.CSS">
+    <title>Evaluación de Proyecto</title>
+</head>
+<body>
+    <nav class="menu-superior">
+        <a href="index.html">Inicio</a>
+        <a href="carta.html">Carta</a>
+        <a href="php.html">PHP</a>
+        <a href="css.html">CSS</a>
+        <a href="html5.html">HTML5</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="periodica.html">Periódica</a>
+        <a href="horariossbetito.html">Horarios</a>
+        <a href="Tablabetito.html">Tablas</a>
+        <a href="evaluacion.html">Evaluacion</a>
+        <a href="examen.html">Examen</a>
+        <a href="adicciones.html">Adicciones</a>
+        <a href="tipoLis.html">Listas</a>
+    </nav>
+    <header>
+        <h1>Evaluacion</h1>
+    </header>
+    <div class="contenido">
+        <div class="card">
+            <h2>Criterios de Calificación</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Criterios de Evaluación</th>
+                        <th style="width: 15%;">Puntuación Máxima</th>
+                        <th style="width: 25%;">Logro (Puntuación Obtenida)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Diseño CSS (Coherencia del tema y responsividad)</td>
+                        <td class="puntos-max">1</td>
+                        <td><input type="number" min="0" max="1" step="0.5" class="logro-input" id="logro1" oninput="calcularTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td>Texto Fuente (Tipografía adecuada, limpieza y claridad)</td>
+                        <td class="puntos-max">2</td>
+                        <td><input type="number" min="0" max="2" step="0.5" class="logro-input" id="logro2" oninput="calcularTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td>Elementos de la tabla (Uso correcto de table, td, tr, th)</td>
+                        <td class="puntos-max">1</td>
+                        <td><input type="number" min="0" max="1" step="0.5" class="logro-input" id="logro3" oninput="calcularTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td>Imágenes (Optimización y colocación visual)</td>
+                        <td class="puntos-max">2</td>
+                        <td><input type="number" min="0" max="2" step="0.5" class="logro-input" id="logro4" oninput="calcularTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: right; font-weight: 700; background-color: var(--color-bg-body);">CALIFICACIÓN FINAL (Suma)</td>
+                        <td id="resultadoFinal" style="background-color: var(--color-secondary-light); font-weight: 700; font-size: 1.2rem;">0.0</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" style="font-weight: 700; background-color: #f7f3ed; padding: 15px;">
+                            Observaciones Detalladas del Docente:
+                            <textarea rows="4" style="width: 98%; margin-top: 10px; border: 1px solid #ccc; padding: 10px; resize: vertical;"></textarea>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+        </div>
+        
+    </div>
+
+    <script>
+        function calcularTotal() {
+            let total = 0;
+            const camposLogro = [
+                // Definimos el ID del campo y su valor máximo permitido
+                { id: 'logro1', max: 1.0 }, 
+                { id: 'logro2', max: 2.0 }, 
+                { id: 'logro3', max: 1.0 }, 
+                { id: 'logro4', max: 2.0 }  
+            ];
+
+            camposLogro.forEach(campo => {
+                let valorIngresado = parseFloat(document.getElementById(campo.id).value);
+
+                // Validación de Límite Máximo: Si el valor es mayor al máximo, se fuerza al máximo.
+                if (valorIngresado > campo.max) {
+                    valorIngresado = campo.max;
+                    document.getElementById(campo.id).value = campo.max.toFixed(1); 
+                }
+                
+                // Validación de Negativos: Se asegura que el valor no sea menor a 0.
+                if (valorIngresado < 0) {
+                    valorIngresado = 0;
+                    document.getElementById(campo.id).value = 0;
+                }
+
+                // Sumamos el valor válido (o el valor forzado)
+                total += valorIngresado || 0; 
+            });
+
+            // Redondeamos la suma total a un decimal
+            total = total.toFixed(1);
+
+            // Mostramos el resultado final
+            document.getElementById('resultadoFinal').textContent = total;
+        }
+
+        // Inicializa el cálculo al cargar la página
+        document.addEventListener('DOMContentLoaded', calcularTotal);
+    </script>
+</body>
+</html>
